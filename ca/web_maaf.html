@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untukmu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0ea5e9, #9333ea, #f0028d);
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 70px 20px 40px;
+      animation: fadeIn 2s ease-in;
+    }
+
+    header h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3rem;
+      margin: 0;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+    }
+
+    header p {
+      max-width: 650px;
+      margin: 15px auto;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      margin: 12px;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      background: white;
+      color: #0f172a;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover {
+      background: #f1f5f9;
+      transform: translateY(-3px);
+    }
+
+    .foto {
+      margin-top: 30px;
+      animation: zoomIn 2s ease;
+    }
+
+    .foto img {
+      width: 220px;
+      height: auto;
+      border-radius: 50%;
+      padding: 5px;
+      border: 4px solid rgba(255,255,255,0.8);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      transition: 0.3s;
+    }
+
+    .foto img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 24px rgba(255,255,255,0.5);
+    }
+
+    .quote {
+      background: rgba(255, 255, 255, 0.15);
+      margin: 25px auto;
+      padding: 15px;
+      border-radius: 14px;
+      max-width: 550px;
+      font-style: italic;
+      font-size: 1.1rem;
+      animation: fadeQuote 4s infinite alternate;
+    }
+
+    .surat {
+      background: #fffdf9;
+      color: #2d2d2d;
+      max-width: 750px;
+      margin: 40px auto;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: left;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      line-height: 1.8;
+      position: relative;
+    }
+
+    .surat::before {
+      content: "💌";
+      position: absolute;
+      font-size: 2rem;
+      top: -15px;
+      left: 20px;
+    }
+
+    .surat h2 {
+      margin-top: 0;
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: #9333ea;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.12);
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.2);
+    }
+
+    .card h3 {
+      margin: 10px 0 5px;
+    }
+
+    footer {
+      padding: 25px;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.85);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes zoomIn {
+      from {transform: scale(0.8); opacity: 0;}
+      to {transform: scale(1); opacity: 1;}
+    }
+
+    @keyframes fadeQuote {
+      from {opacity: 0.6;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>For My Uni</h1>
+    <p>Gw sekali lagi mau minta maaf atas semua yang terjadi kemarin. Gw ga mau menyakiti lu caa, cuman karena kita ga terbuka satu sama lain jadi ya kita sama sama sakit. Bohong ca kalau gw bilang bisa ngelupain lu, kenyataannya walaupun lu udah berhubungan sama orang gw tetap ga bisa ngelupain lu. Gw pengen banget kaya dulu kita baru kenal, kasih gw kesempatan sekali lagi ya caa, gw mau kita kaya dulu cuman bedanya kita lebih dari kemarin.</p>
+    <audio id="bg-music" autoplay loop muted>
+      <source src="Lord.Huron-The.Night.We.Met.mp3" type="audio/mpeg">
+    </audio>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const music = document.getElementById("bg-music");
+        // Begitu user klik halaman, suara dinyalakan
+        document.body.addEventListener("click", () => {
+          music.muted = false;
+          music.play();
+        }, { once: true });
+      });
+    </script>
+    <button class="btn" onclick="playMusic()">Putar Lagu Kita ♫</button>
+    <script>
+      function playMusic() {
+        const music = document.getElementById("bg-music");
+        music.play();
+      }
+    </script>
+    <button class="btn" onclick="confetti()">Peluk Jauh 🫶</button>
+    <div class="foto">
+        <img src="foto1.jpg" alt="Foto Sayangku">
+    </div>
+  </header>
+
+  <div class="quote" id="quote">“Kita boleh salah, tapi kita juga boleh saling memaafkan.”</div>
+
+  <section class="surat">
+    <h2>Surat Untukmu</h2>
+    <p>Acaa, maaf ya untuk kalimat-kalimat yang pernah melukai hati lu dan sikap gw yang kaya taii. gw paham bahwa kata maaf tidak akan menghapus kesalahan gw kemarin, tapi izinkan gw membuktikan lewat tindakan. gw ingin menjadi tempat lu pulang yang aman—yang mau mendengar, engga menghakimi, dan selalu memilih kita di atas ego gw.</p>
+    <p>Kalau lu butuh waktu, gw akan menunggu. Kalau lu butuh ruang, gw akan menjaganya. Terima kasih karena tetap ada, bahkan saat rasanya berat. gw bersyukur dipertemukan denganmu.</p>
+    <p><strong>— Dzikri, yang sedang belajar menjadi versi terbaik untuk kita</strong></p>
+  </section>
+
+  <section class="card-container">
+    <div class="card">
+      <div style="font-size:2rem">💎</div>
+      <h3>Kamu Berharga</h3>
+      <p>Nilaimu tidak ditentukan oleh hari buruk. Kamu tetap berarti, selalu.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:2rem">🌿</div>
+      <h3>Istirahat Itu Perlu</h3>
+      <p>Tidak apa-apa melambat. Kita tumbuh juga saat berhenti sebentar.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:2rem">🤝</div>
+      <h3>Kita Satu Tim</h3>
+      <p>Masalahmu masalahku. Kita selesaikan bareng, bukan saling menjauh.</p>
+    </div>
+  </section>
+
+  <footer>
+    Dibuat dengan hati • Kalau ada yang salah lagi, ingatkan aku ya kak.
+  </footer>
+
+  <script>
+    const quotes = [
+      "Kita boleh salah, tapi kita juga boleh saling memaafkan.",
+      "Aku memilih kita—hari ini, besok, dan seterusnya.",
+      "Hujan pun reda; semoga hati kita juga.",
+      "Terima kasih sudah bertahan, meski lelah datang berulang.",
+      "Tidak ada yang sempurna, tapi kita bisa belajar bersama."
+    ];
+    let qIndex = 0;
+    setInterval(() => {
+      qIndex = (qIndex + 1) % quotes.length;
+      document.getElementById('quote').innerText = `“${quotes[qIndex]}”`;
+    }, 4000);
+
+    function confetti() {
+      const emojis = ["💖", "✨", "🌸", "💫", "🫶", "💐", "🌟", "🎈"];
+      for (let i = 0; i < 30; i++) {
+        const span = document.createElement("span");
+        span.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+        span.style.position = "fixed";
+        span.style.left = Math.random()*100 + "vw";
+        span.style.top = "-20px";
+        span.style.fontSize = "24px";
+        span.style.transition = "transform 2.5s linear, top 2.5s linear";
+        document.body.appendChild(span);
+        setTimeout(() => {
+          span.style.top = "100vh";
+          span.style.transform = `translateX(${(Math.random()-0.5)*200}px)`;
+        }, 50);
+        setTimeout(() => span.remove(), 2500);
+      }
+    }
+  </script>
+</body>
+</html>
